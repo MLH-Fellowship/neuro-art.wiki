@@ -41,6 +41,13 @@ Now take all C feature vectors(flattened) from a convolutional feature map of de
 <img src="https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/main/assets/gram_equation.png">
 </p>
 
+```python
+def gram_matrix(input_tensor):
+  result = tf.linalg.einsum('bijc,bijd->bcd', input_tensor, input_tensor)
+  input_shape = tf.shape(input_tensor)
+  num_locations = tf.cast(input_shape[1]*input_shape[2], tf.float32)
+  return result/(num_locations)
+```
 
 ### Equation
 The GM helps you find how similar Fik is to Fjk. If the dot product is large, they are highly similar.Finally, total loss will minimize the weighted average.
@@ -60,3 +67,20 @@ Variation loss was introduced to avoid highly noisy outputs and overly pixelated
 <p align="center">
 <img src="https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/main/assets/variation_loss.png">
 </p>
+
+
+## Style Content-Loss Function
+```python
+def style_content_loss(outputs):
+    style_outputs = outputs['style']
+    content_outputs = outputs['content']
+    style_loss = tf.add_n([tf.reduce_mean((style_outputs[name]-style_targets[name])**2) 
+                           for name in style_outputs.keys()])
+    style_loss *= style_weight / num_style_layers
+
+    content_loss = tf.add_n([tf.reduce_mean((content_outputs[name]-content_targets[name])**2) 
+                             for name in content_outputs.keys()])
+    content_loss *= content_weight / num_content_layers
+    loss = style_loss + content_loss
+    return loss
+```
