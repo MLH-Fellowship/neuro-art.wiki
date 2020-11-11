@@ -49,7 +49,6 @@ imshow(style_reference_image_path,'Style-Image')
 This part is more for general observation and is not executed in the `nst.py` file.
 
 
-## Content and Style Representations
-
+## Intermediate Layers for Style and Content
 
 
