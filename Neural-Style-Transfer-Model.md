@@ -45,3 +45,7 @@ One advatanges of the VGG-19 model is that it can recognize low-level features u
 
 
 ### Architecture
+
+<p align="center">
+<img src="https://pluralsight2.imgix.net/guides/17669ed4-de59-4c6f-a754-c1c6e7aec7bd_3.jpg">
+</p>
