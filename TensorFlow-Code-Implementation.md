@@ -20,7 +20,7 @@ def tensor_to_image(tf_input):
 ## Visualizing our input before Style Transfer
 
 For this implementation, we kept the `max_dim` as `512`. We also scaled the image with respect to the `max_dim/long_dim` where `long_dim` is the longest dimension of the image
-
+https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/main/assets/VGG-Architecture.png
 ```python
 import matplotlib.pyplot as plt
 def imshow(image,title=None):
@@ -51,19 +51,19 @@ This part is more for general observation and is not executed in the `nst.py` fi
 
 ## Intermediate Layers for Style and Content
 
-Now that we have our style and content image selected and verified, the next step is to identify style and content layers that we'll use. These layers will **Convolutional** layers selected from the VGG Architecture.
+Now that we have our style and the content image selected and verified, the next step is to identify the style and content layers that we'll use. These layers will **Convolutional** layers selected from the VGG Architecture.
 
 ***For the content layer***
 ```python
 content_layers = ['block5_conv2'] 
 ```
-**Remember**: Deeper layers in the network capture the objects and their arrangment in the input images, these features are complex and difficult to extract. It is near the final layers of the **Convolutional Neural Network** (CNN) that the best features are found.
+**Remember**: Deeper layers in the network capture the objects and their arrangement in the input images, these features are complex and difficult to extract. It is near the final layers of the **Convolutional Neural Network** (CNN) that the best features are found.
 
 ***For the style layers***
 ```python
 style_layers = ['block1_conv1','block2_conv1','block3_conv1','block4_conv1','block5_conv1']
 ```
-We will use the first convolutional layer in each block of layers (block 1 to 5). CNNs keep learning features as they go. Different patterns are detected for every layer. For example, for our approach, the starting layers will detect simple diagonal lines, first layer edges, and later on, other patterns.
+We will use the first convolutional layer in each block of layers (block 1 to 5). CNN's keep learning features as they go. Different patterns are detected for every layer. For example, for our approach, the starting layers will detect simple diagonal lines, first layer edges, and later on, other patterns.
 
 
 ## Building the Model
