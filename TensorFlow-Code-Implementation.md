@@ -43,7 +43,7 @@ imshow(style_reference_image_path,'Style-Image')
 ```
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/tensorflow-model/assets/Style_Content.png">
+<img src="https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/main/assets/Style_Content.png">
 </p>
 
 This part is more for general observation and is not executed in the `nst.py` file.
