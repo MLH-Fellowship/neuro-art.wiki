@@ -51,4 +51,36 @@ This part is more for general observation and is not executed in the `nst.py` fi
 
 ## Intermediate Layers for Style and Content
 
+Now that we have our style and content image selected and verified, the next step is to identify style and content layers that we'll use. These layers will **Convolutional** layers selected from the VGG Architecture.
 
+***For the content layer***
+```python
+content_layers = ['block5_conv2'] 
+```
+**Remember**: Deeper layers in the network capture the objects and their arrangment in the input images, these features are complex and difficult to extract. It is near the final layers of the **Convolutional Neural Network** (CNN) that the best features are found.
+
+***For the style layers***
+```python
+style_layers = ['block1_conv1','block2_conv1','block3_conv1','block4_conv1','block5_conv1']
+```
+We will use the first convolutional layer in each block of layers (block 1 to 5). CNNs keep learning features as they go. Different patterns are detected for every layer. For example, for our approach, the starting layers will detect simple diagonal lines, first layer edges, and later on, other patterns.
+
+
+## Building the Model
+We will write a function which extracts the VGG model with respect  to the layers we have identified
+```python
+
+def vgg_layers(layer_names):
+  vgg = tf.keras.applications.VGG19(include_top=False, weights='imagenet')
+  vgg.trainable = False
+  
+  tf_outs = [vgg.get_layer(layer).output for layer in layer_names]
+
+  model = tf.keras.Model([vgg.input], tf_outs)
+  return model
+
+style_extractor = vgg_layers(style_layers)
+style_outputs = style_extractor(style_image*255)
+```
+
+Now our model is ready to combine the art piece with our selected image.
