@@ -12,4 +12,4 @@ When we use Firebase for file storage, we're using Cloud Storage as provided thr
 
 ## Configuration
 To use Firebase with this project, you'll need a Firebase project with FireStore and Cloud Firestore activated. You can find more information in Google's [documentation](https://firebase.google.com/docs?authuser=0).
-Once you have your project set up, you just need to download an access key for your service account as described [here](https://firebase.google.com/docs/firestore/quickstart?authuser=0#initialize). Name your access key `cred.json`, and place it into the keyfiles folder. You should be all set to go!
+Once you have your project set up, you just need to download an access key for your service account as described [here](https://firebase.google.com/docs/firestore/quickstart?authuser=0#initialize). Name your access key `cred.json`, and place it into the keyfiles folder. After that's done, just change `storage_url` on in `__init__.py` to the URL of your cloud storage bucket, and you should be all set to go!
