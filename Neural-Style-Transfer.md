@@ -59,3 +59,9 @@ If you're experienced with Deep Learning Algorithms you probably know the tradit
 By using Transfer learning we bypass most of these steps and jump to deployment. However, there is an extra add on we have to take into account of Neural Style Transfer to Function.
 
 In NST the network weights and bias values are kept constant and an image is updated by changing/ modifying pixel values until the cost function is optimized (reducing the losses). Although this sounds oddly familiar to *training* a model, they are different. The process we follow for NST makes sure that the *content* in the content image and the *style* in the style image are present in the generated image. Otherwise, we would be getting an output image that has no relatable content to the original.
+
+
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/MLH-Fellowship/neuro-art/main/assets/cost_function.png">
+</p>
