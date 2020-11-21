@@ -7,4 +7,4 @@ Hi Welcome to Neuro Art. In order to run this project on your local stations fol
 3. Next, run `npm start`
 
 ### Backend
-1. In another terminal run `sh init.sh` inside the root directory.
+1. In another terminal run `. init.sh` inside the root directory.
